@@ -641,6 +641,65 @@ section { padding: 6rem 5rem; }
   transform: translateY(-5px);
 }
 
+/* PUBLICATIONS */
+.pub-section { background: var(--cream); }
+.pub-list { display: flex; flex-direction: column; gap: 1.4rem; }
+.pub-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.pub-card::before {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  width: 90px; height: 90px;
+  background: radial-gradient(circle, rgba(61,122,110,0.06), transparent 70%);
+}
+.pub-card:hover {
+  border-color: var(--rose);
+  box-shadow: 0 8px 30px rgba(100,80,60,0.1);
+  transform: translateY(-3px);
+}
+.pub-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+  margin-bottom: 0.55rem;
+  max-width: 720px;
+}
+.pub-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--ink-light);
+  letter-spacing: 0.02em;
+  margin-bottom: 1.3rem;
+}
+.pub-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.pub-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-mid);
+  background: transparent;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.25s;
+}
+.pub-link:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
 /* ACCOMPLISHMENTS */
 .acc-section { background: var(--cream2); }
 .acc-grid {
@@ -996,6 +1055,7 @@ footer {
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
     <a href="#certifications">Certifications</a>
+    <a href="#publications">Publications</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </div>
 </nav>
@@ -1172,7 +1232,7 @@ Full-Stack Developer • MERN • MEAN • Django • ASP.NET • Android
           <span class="stack-tag">MEAN</span><span class="stack-tag">Angular</span>
           <span class="stack-tag">MongoDB</span><span class="stack-tag">Node.js</span>
         </div>
-        <p class="proj-desc">A full-stack travel booking platform enabling users to browse packages, plan itineraries, and manage reservations. Includes secure authentication, admin dashboard, and scalable RESTful APIs.</p>
+        <p class="proj-desc">An ongoing full-stack travel management system for browsing travel services, managing bookings, and providing administrative controls, built with Angular, Node.js, Express.js, and MongoDB.</p>
 		
 	   <a href="https://github.com/Khushipatel0404/MEAN" target="_blank" class="proj-link">
           View on GitHub
@@ -1369,10 +1429,40 @@ Full-Stack Developer • MERN • MEAN • Django • ASP.NET • Android
   </div>
 </section>
 
+<!-- PUBLICATIONS -->
+<section class="pub-section" id="publications">
+  <div class="sec-label reveal">
+    <span class="sec-label-num">05</span>
+    <div class="sec-label-line"></div>
+    <span class="sec-label-text">Research Output</span>
+  </div>
+  <h2 class="sec-title reveal">Publications</h2>
+  <p class="sec-sub reveal">Peer-reviewed research published in journals covering AI, cybersecurity, and intelligent systems.</p>
+
+  <div class="pub-list">
+    <div class="pub-card reveal">
+      <div class="pub-title">AI-Driven Cybersecurity in Smart Agriculture: Threats, Challenges, and Secure System Architectures</div>
+      <div class="pub-meta">SPU Journal of Science, Technology and Management Research&nbsp; | &nbsp;July 2026</div>
+      <div class="pub-links">
+        <a href="https://www.researchgate.net/scientific-contributions/Khushi-Kundariya-2361839617" target="_blank" rel="noopener" class="pub-link">View Publication — ResearchGate</a>
+        <a href="https://www.researchgate.net/scientific-contributions/Khushi-Kundariya-2361839617" target="_blank" rel="noopener" class="pub-link">Author Profile — ResearchGate</a>
+      </div>
+    </div>
+    <div class="pub-card reveal d1">
+      <div class="pub-title">Comparative Study of Leading AI Models: Performance, Capabilities, Accuracy, and Applications</div>
+      <div class="pub-meta">SPU – Journal of Science, Technology and Management Research&nbsp; | &nbsp;Special Edition ICAICS-2026</div>
+      <div class="pub-links">
+        <a href="https://spujstmr.in/artical.php?vd=34&ad=97" target="_blank" rel="noopener" class="pub-link">View Publication — Journal</a>
+        <a href="https://spujstmr.in/artical.php?vd=34&ad=97" target="_blank" rel="noopener" class="pub-link">Author Profile — SPU Journal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ACCOMPLISHMENTS -->
 <section class="acc-section" id="accomplishments">
   <div class="sec-label reveal">
-    <span class="sec-label-num">05</span>
+    <span class="sec-label-num">06</span>
     <div class="sec-label-line"></div>
     <span class="sec-label-text">Achievements</span>
   </div>
@@ -1548,7 +1638,7 @@ Full-Stack Developer • MERN • MEAN • Django • ASP.NET • Android
     ring.style.top = ry + 'px';
     requestAnimationFrame(animCursor);
   })();
-  document.querySelectorAll('a, button, .skill-card, .project-card, .cert-card, .acc-card, .contact-item').forEach(el => {
+  document.querySelectorAll('a, button, .skill-card, .project-card, .cert-card, .acc-card, .pub-card, .contact-item').forEach(el => {
     el.addEventListener('mouseenter', () => { cursor.classList.add('big'); ring.classList.add('big'); });
     el.addEventListener('mouseleave', () => { cursor.classList.remove('big'); ring.classList.remove('big'); });
   });
